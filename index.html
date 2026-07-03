@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loanify India — Smart Loans, Lowest Rates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#F8F9FC;color:#0C1220;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit;border:none;background:none}
+img,svg{display:block;max-width:100%}
+
+:root{
+  --ink:#0C1220;--ink-mid:#1A2540;--gold:#F0A500;--gold-lt:#FBBF24;--gold-dk:#D97706;
+  --gold-pale:#FEF3C7;--green:#059669;--green-lt:#D1FAE5;--surface:#F8F9FC;
+  --surface-alt:#EEF1F8;--white:#fff;--text:#0C1220;--text-body:#374060;
+  --text-muted:#6B7494;--text-sub:#9BA3BC;--border:#E2E6F0;--border-soft:#EEF1F8;
+  --sh-xs:0 1px 3px rgba(12,18,32,.07),0 1px 2px rgba(12,18,32,.05);
+  --sh-sm:0 4px 16px rgba(12,18,32,.08),0 2px 6px rgba(12,18,32,.06);
+  --sh-md:0 8px 32px rgba(12,18,32,.10),0 3px 10px rgba(12,18,32,.07);
+  --sh-lg:0 20px 60px rgba(12,18,32,.12),0 8px 20px rgba(12,18,32,.08);
+  --sh-gold:0 8px 32px rgba(240,165,0,.28),0 2px 8px rgba(0,0,0,.06);
+  --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-full:9999px;
+  --ease-out:cubic-bezier(.0,.0,.2,1);--ease-spring:cubic-bezier(.175,.885,.32,1.275);
+}
+
+/* ── LAYOUT ── */
+.container{width:100%;max-width:1200px;margin:0 auto;padding:0 24px}
+.section{padding:80px 0}.section--lg{padding:96px 0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:var(--r-sm);font-weight:700;font-size:15px;transition:transform .15s,box-shadow .18s,background .15s;line-height:1;cursor:pointer}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--gold);color:var(--ink);box-shadow:var(--sh-gold)}
+.btn-primary:hover{background:var(--gold-lt);transform:translateY(-2px)}
+.btn-dark{background:var(--ink);color:#fff;box-shadow:var(--sh-md)}
+.btn-dark:hover{background:var(--ink-mid);transform:translateY(-2px)}
+.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.20)}
+.btn-lg{padding:17px 36px;font-size:16px}
+.btn-sm{padding:10px 20px;font-size:14px}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:var(--r-full);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.badge-gold{background:var(--gold-pale);color:var(--gold-dk);border:1px solid rgba(240,165,0,.3)}
+.badge-green{background:var(--green-lt);color:var(--green);border:1px solid rgba(5,150,105,.2)}
+.badge-dark{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.15)}
+.badge-ink{background:var(--surface-alt);color:var(--ink-mid);border:1px solid var(--border)}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1.5px solid var(--border-soft);border-radius:var(--r-lg);box-shadow:var(--sh-sm);transition:box-shadow .22s,transform .22s,border-color .22s}
+.card:hover{box-shadow:var(--sh-md);transform:translateY(-4px);border-color:rgba(240,165,0,.3)}
+.card--featured{border-color:var(--gold);box-shadow:var(--sh-gold)}
+
+/* ── INPUTS ── */
+.input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:15px;font-family:inherit;color:var(--text);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,165,0,.15)}
+
+/* ── TYPOGRAPHY ── */
+.t-display{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(40px,6vw,76px);font-weight:800;line-height:1.04;letter-spacing:-0.04em}
+.t-h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(32px,4.5vw,56px);font-weight:800;line-height:1.1;letter-spacing:-0.03em}
+.t-h2{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,3.2vw,40px);font-weight:700;line-height:1.18;letter-spacing:-0.025em}
+.t-h3{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(18px,2vw,26px);font-weight:600;line-height:1.25;letter-spacing:-0.02em}
+.t-lead{font-size:clamp(16px,1.4vw,19px);line-height:1.75;color:var(--text-body);max-width:58ch}
+.t-small{font-size:14px;line-height:1.6;color:var(--text-muted)}
+.t-micro{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-sub)}
+.t-gold{color:var(--gold-dk)}
+
+/* ────────────────────────────────
+   HOME PAGE STYLES
+──────────────────────────────── */
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;transition:background .25s,box-shadow .25s}
+#nav.scrolled{background:rgba(12,18,32,.92);backdrop-filter:blur(20px);box-shadow:0 1px 0 rgba(255,255,255,.07)}
+.nav-inner{display:flex;align-items:center;height:68px;gap:16px}
+.nav-brand{display:flex;align-items:center;gap:10px;margin-right:24px}
+.nav-brand-name{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.nav-links{display:flex;align-items:center;gap:4px;flex:1}
+.nav-link{font-size:14px;font-weight:500;color:rgba(255,255,255,.65);padding:8px 12px;border-radius:6px;transition:color .15s,background .15s;cursor:pointer}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-actions{display:flex;align-items:center;gap:10px;margin-left:auto}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;background:#0B1120;overflow:hidden;display:flex;align-items:center;padding:100px 0 80px}
+#hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-content{position:relative;z-index:2}
+.hero-word-wrap{display:block;position:relative;height:1.12em;overflow:hidden}
+#hero-word-track{position:absolute;left:0;top:0;width:100%}
+.hero-sub{color:rgba(255,255,255,.65);margin-bottom:32px;max-width:52ch}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,.5)}
+.trust-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0}
+
+/* RATE CARD */
+.rate-card{background:rgba(255,255,255,.06);backdrop-filter:blur(24px);border:1.5px solid rgba(255,255,255,.12);border-radius:var(--r-xl);padding:32px;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.rate-card-title{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700;color:#fff;margin-bottom:4px}
+.rate-card-sub{font-size:13px;color:rgba(255,255,255,.45);margin-bottom:24px}
+.rate-field{margin-bottom:16px}
+.rate-field label{display:block;font-size:11px;font-weight:700;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px}
+.rate-input{width:100%;padding:11px 14px;border:1.5px solid rgba(255,255,255,.14);border-radius:var(--r-sm);font-size:14px;font-family:inherit;color:#fff;background:rgba(255,255,255,.07);outline:none;transition:border-color .15s}
+.rate-input:focus{border-color:var(--gold)}
+.rate-select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,.4)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.rate-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.rate-strip{display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(255,255,255,.08);margin-top:20px}
+.rate-item-val{font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:var(--gold)}
+.rate-item-label{font-size:10px;font-weight:600;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease-out),transform .6s var(--ease-out)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-32px);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(32px);transition:opacity .65s var(--ease-out),transform .65s var(--ease-out)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.stagger-1{transition-delay:.05s}.stagger-2{transition-delay:.12s}.stagger-3{transition-delay:.19s}
+.stagger-4{transition-delay:.26s}.stagger-5{transition-delay:.33s}.stagger-6{transition-delay:.40s}.stagger-7{transition-delay:.47s}
+
+/* TRUST BAR */
+.trust-bar{background:#fff;border-top:1.5px solid var(--border-soft);border-bottom:1.5px solid var(--border-soft);padding:20px 0}
+.trust-bar-inner{display:flex;align-items:center;gap:32px;flex-wrap:wrap;justify-content:center}
+.trust-logo{font-size:15px;font-weight:800;color:var(--text-sub)}
+.trust-sep{width:1px;height:20px;background:var(--border)}
+.cert-badge{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--green);background:var(--green-lt);padding:5px 10px;border-radius:var(--r-full)}
+
+/* PRODUCTS */
+.product-card{padding:24px;cursor:pointer}
+.product-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;transition:transform .2s var(--ease-spring)}
+.product-card:hover .product-icon{transform:scale(1.1) rotate(-3deg)}
+.product-type{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text-sub);margin-bottom:8px}
+.product-name{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:8px}
+.product-divider{height:1.5px;background:var(--border-soft);margin:16px 0}
+.product-meta{display:flex;justify-content:space-between}
+.product-meta-label{font-size:10px;font-weight:700;color:var(--text-sub);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.product-meta-val{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;color:var(--gold-dk)}
+.product-cta{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold-dk);margin-top:20px;padding-top:16px;border-top:1.5px solid var(--border-soft);transition:gap .15s;cursor:pointer}
+.product-card:hover .product-cta{gap:10px}
+
+/* HOW IT WORKS */
+.step-card{padding:32px 24px;text-align:center}
+.step-num{width:56px;height:56px;border-radius:50%;background:var(--gold);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;box-shadow:var(--sh-gold)}
+
+/* STATS */
+#stats{background:linear-gradient(135deg,#0C1220 0%,#1A2540 100%);position:relative;overflow:hidden}
+#stats::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 600px 400px at 80% 50%,rgba(240,165,0,.10) 0%,transparent 70%);pointer-events:none}
+.stat-card{text-align:center;padding:32px 24px;position:relative}
+.stat-card+.stat-card::before{content:'';position:absolute;left:0;top:25%;bottom:25%;width:1px;background:rgba(255,255,255,.08)}
+.stat-num{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(36px,4vw,52px);font-weight:800;color:var(--gold);line-height:1;margin-bottom:8px}
+.stat-label{font-size:14px;font-weight:500;color:rgba(255,255,255,.55)}
+
+/* CALCULATOR */
+.calc-card{background:#fff;border-radius:var(--r-xl);padding:40px;box-shadow:var(--sh-lg);border:1.5px solid var(--border-soft)}
+.range-label-row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}
+.range-label{font-size:14px;font-weight:600;color:var(--text)}
+.range-val{font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--gold-dk)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:3px;background:var(--border);outline:none;cursor:pointer;margin-bottom:24px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid #fff;box-shadow:0 2px 8px rgba(240,165,0,.5);cursor:pointer;transition:transform .15s var(--ease-spring)}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+.result-panel{background:linear-gradient(145deg,#0C1220,#1A2540);border-radius:var(--r-xl);padding:32px 24px;position:relative;overflow:hidden}
+.result-emi{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(44px,5vw,64px);font-weight:800;color:var(--gold);line-height:1;margin-bottom:4px}
+.result-label{font-size:11px;font-weight:700;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.result-bar{height:8px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:6px}
+.result-fill{height:100%;border-radius:4px;transition:width .6s var(--ease-out)}
+.result-row{display:flex;justify-content:space-between;margin-bottom:20px}
+.result-row-label{font-size:13px;font-weight:600;color:rgba(255,255,255,.6)}
+.result-row-val{font-family:'Bricolage Grotesque',sans-serif;font-size:15px;font-weight:700}
+
+/* TESTIMONIALS */
+.testi-card{padding:32px}
+.testi-stars{color:var(--gold);font-size:16px;margin-bottom:16px;letter-spacing:2px}
+.testi-quote{font-size:15px;line-height:1.75;color:var(--text-body);font-style:italic;margin-bottom:24px}
+.testi-avatar{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;flex-shrink:0}
+
+/* WHY */
+.why-card{display:flex;gap:20px;padding:24px;background:#fff;border:1.5px solid var(--border-soft);border-radius:var(--r-lg);box-shadow:var(--sh-xs);transition:box-shadow .2s,transform .2s,border-color .2s}
+.why-card:hover{box-shadow:var(--sh-sm);transform:translateY(-3px);border-color:rgba(240,165,0,.3)}
+.why-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--gold-pale);border:1.5px solid rgba(240,165,0,.25)}
+
+/* PARTNERS */
+.partners-strip{background:var(--surface-alt);padding:32px 0;border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border);overflow:hidden}
+.partners-track{display:flex;gap:48px;animation:marquee 28s linear infinite;white-space:nowrap;width:max-content}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.partner-item{font-size:15px;font-weight:800;color:var(--text-sub);flex-shrink:0}
+
+/* CTA */
+.cta-section{background:linear-gradient(135deg,#0C1220 0%,#1A2540 60%,#0C2040 100%);position:relative;overflow:hidden;padding:80px 0;text-align:center}
+
+/* FAQ */
+.faq-wrap{max-width:800px;margin:0 auto;background:#fff;border-radius:var(--r-lg);border:1.5px solid var(--border-soft);box-shadow:var(--sh-sm);padding:8px 32px}
+.faq-item{border-bottom:1.5px solid var(--border-soft)}
+.faq-q{width:100%;background:none;border:none;padding:20px 0;font-size:15px;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;font-family:inherit;transition:color .15s}
+.faq-q:hover{color:var(--gold-dk)}
+.faq-q svg{flex-shrink:0;transition:transform .25s}
+.faq-q.open svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .32s,padding .32s}
+.faq-a.open{max-height:200px;padding-bottom:18px}
+.faq-a p{font-size:14px;line-height:1.8;color:var(--text-muted)}
+
+/* FOOTER */
+footer{background:#080E1C;padding:64px 0 0}
+.footer-grid{display:grid;grid-template-columns:240px repeat(4,1fr);gap:48px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07)}
+.footer-col-title{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.10em;margin-bottom:18px}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:rgba(255,255,255,.38);transition:color .15s}
+.footer-links a:hover{color:var(--gold)}
+.footer-bottom{padding:20px 0 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:12px;color:rgba(255,255,255,.22)}
+
+/* ────────────────────────────────
+   APPLY PAGE STYLES
+──────────────────────────────── */
+#page-apply{display:none;background:#F0F2F8;min-height:100vh}
+.apply-nav{background:#0C1220;height:60px;display:flex;align-items:center;padding:0 28px;gap:14px;position:sticky;top:0;z-index:100}
+.apply-nav-brand{display:flex;align-items:center;gap:10px}
+.apply-nav-brand span{font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;color:#fff;letter-spacing:-.03em}
+.apply-back{margin-left:auto;font-size:13px;font-weight:600;color:rgba(255,255,255,.5);display:flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid rgba(255,255,255,.15);border-radius:8px;transition:color .15s;cursor:pointer}
+.apply-back:hover{color:#fff}
+.apply-page{max-width:720px;margin:0 auto;padding:40px 20px 80px}
+.form-header{text-align:center;margin-bottom:40px}
+.form-eyebrow{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#D97706;background:#FEF3C7;padding:4px 12px;border-radius:999px;display:inline-block;margin-bottom:14px}
+.form-title{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(26px,4vw,38px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.form-sub{font-size:15px;color:#6B7494;line-height:1.65}
+.a-card{background:#fff;border:1.5px solid #EEF1F8;border-radius:18px;padding:28px 32px;box-shadow:0 4px 20px rgba(12,18,32,.07);margin-bottom:20px}
+.a-card-title{font-family:'Bricolage Grotesque',sans-serif;font-size:17px;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:10px;color:#0C1220}
+.a-card-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.span-2{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:700;color:#6B7494;text-transform:uppercase;letter-spacing:.06em}
+.field label span.req{color:#DC2626;margin-left:2px}
+.field input,.field select,.field textarea{padding:12px 14px;border:1.5px solid #E2E6F0;border-radius:9px;font-size:14px;font-family:inherit;color:#0C1220;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#F0A500;box-shadow:0 0 0 3px rgba(240,165,0,.12)}
+.field input.err,.field select.err{border-color:#DC2626;box-shadow:0 0 0 3px rgba(220,38,38,.10)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7494' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px}
+.field textarea{resize:vertical;min-height:80px}
+.phone-wrap{display:flex}
+.phone-prefix{padding:12px;background:#F0F2F8;border:1.5px solid #E2E6F0;border-right:none;border-radius:9px 0 0 9px;font-size:14px;font-weight:600;color:#6B7494;display:flex;align-items:center}
+.phone-wrap input{border-radius:0 9px 9px 0!important}
+.file-row{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border:1.5px solid #EEF1F8;border-radius:12px;background:#F8F9FC;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.file-info{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.file-icon{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.file-label-text{font-size:14px;font-weight:700;color:#0C1220}
+.file-hint{font-size:12px;color:#6B7494;margin-top:2px}
+.file-pick-label{padding:8px 16px;background:#fff;border:1.5px solid #E2E6F0;border-radius:8px;font-size:13px;font-weight:700;color:#0C1220;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:border-color .15s}
+.file-pick-label:hover{border-color:#F0A500;color:#D97706}
+.file-pick-label input[type=file]{display:none}
+.submit-btn{width:100%;padding:16px;background:#0C1220;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,transform .12s;margin-top:8px}
+.submit-btn:hover{background:#1A2540;transform:translateY(-1px)}
+.submit-btn:active{transform:scale(.98)}
+.submit-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-error{display:none;font-size:13px;color:#DC2626;background:#FEF2F2;border:1px solid #FECACA;border-radius:9px;padding:11px 16px;font-weight:600;margin-bottom:16px}
+.progress-steps{display:flex;margin-bottom:32px}
+.ps{flex:1;display:flex;flex-direction:column;align-items:center;position:relative}
+.ps::after{content:'';position:absolute;top:14px;left:calc(50% + 16px);right:calc(-50% + 16px);height:2px;background:#E2E6F0}
+.ps:last-child::after{display:none}
+.ps.done::after{background:#F0A500}
+.ps-dot{width:28px;height:28px;border-radius:50%;background:#E2E6F0;border:2px solid #E2E6F0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#9BA3BC;position:relative;z-index:1}
+.ps.done .ps-dot{background:#F0A500;border-color:#F0A500;color:#0C1220}
+.ps.active .ps-dot{background:#fff;border-color:#F0A500;color:#D97706;box-shadow:0 0 0 3px rgba(240,165,0,.2)}
+.ps-label{font-size:11px;font-weight:600;color:#9BA3BC;margin-top:7px;text-align:center}
+.ps.done .ps-label,.ps.active .ps-label{color:#D97706}
+#success-screen{display:none;text-align:center;padding:64px 24px}
+.success-icon{width:72px;height:72px;border-radius:50%;background:#D1FAE5;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}.footer-grid{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:768px){
+  .grid-2,.grid-3{grid-template-columns:1fr}.grid-4{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}#hero{padding:100px 0 60px}.hero-actions{flex-direction:column;align-items:flex-start}
+  .stat-card+.stat-card::before{display:none}.calc-card{padding:24px}.footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.span-2{grid-column:auto}.a-card{padding:20px 18px}}
+@media(max-width:480px){.grid-4{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}.rate-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal,.reveal-left,.reveal-right{opacity:1;transform:none}.partners-track{animation:none}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<div id="page-home">
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-brand" style="cursor:pointer" onclick="goHome()">
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="9" fill="url(#ng)"/><defs><linearGradient id="ng" x1="0" y1="0" x2="34" y2="34"><stop offset="0%" stop-color="#F0A500"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient></defs><path d="M9 7L9 25L25 25" stroke="#0C1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 19L23 12" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round"/><path d="M19 12L23 12L23 16" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-brand-name">Loanify</span>
+      </div>
+      <div class="nav-links">
+        <span class="nav-link" onclick="scrollTo2('products')">Loan Types</span>
+        <span class="nav-link" onclick="scrollTo2('calculator')">EMI Calculator</span>
+        <span class="nav-link" onclick="scrollTo2('how')">How It Works</span>
+        <span class="nav-link" onclick="scrollTo2('faq')">FAQ</span>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-primary btn-sm" onclick="goApply()">Apply Free →</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="container">
+    <div class="grid-2" style="gap:48px">
+      <div class="hero-content reveal-left">
+        <div style="margin-bottom:24px">
+          <span class="badge badge-gold"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>India's #1 Loan Marketplace</span>
+        </div>
+        <h1 class="t-display hero-title" style="color:#fff;margin-bottom:24px">
+          Get your loan<br>
+          <span class="hero-word-wrap"><span id="hero-word-track"></span></span>
+        </h1>
+        <p class="hero-sub">Compare rates from 200+ RBI-regulated banks and NBFCs. Personal, Home, Business, Gold and more — approved in minutes, funded in 24 hours.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="goApply()">Check My Rate — Free <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+          <button class="btn btn-ghost btn-lg">Talk to Advisor</button>
+        </div>
+        <div style="display:flex;gap:24px;flex-wrap:wrap">
+          <div class="trust-item"><span class="trust-dot"></span>No credit score impact</div>
+          <div class="trust-item"><span class="trust-dot"></span>RBI regulated</div>
+          <div class="trust-item"><span class="trust-dot"></span>256-bit secure</div>
+        </div>
+      </div>
+      <!-- Rate Card -->
+      <div class="reveal-right" style="transition-delay:.15s">
+        <div class="rate-card">
+          <p class="rate-card-title">Check Your Rate</p>
+          <p class="rate-card-sub">Takes 3 minutes · No hard enquiry</p>
+          <div class="rate-field"><label>Loan Type</label><select class="rate-input rate-select"><option>Personal Loan</option><option>Home Loan</option><option>Business Loan</option><option>Gold Loan</option><option>Education Loan</option><option>Vehicle Loan</option></select></div>
+          <div class="rate-field"><label>Loan Amount (₹)</label><input class="rate-input" type="text" placeholder="e.g. ₹5,00,000"></div>
+          <div class="rate-grid">
+            <div class="rate-field" style="margin-bottom:0"><label>CIBIL Score</label><select class="rate-input rate-select"><option>Excellent 750+</option><option>Good 700–749</option><option>Fair 650–699</option><option>Poor below 650</option></select></div>
+            <div class="rate-field" style="margin-bottom:0"><label>City</label><select class="rate-input rate-select"><option>Mumbai</option><option>Delhi NCR</option><option>Bangalore</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option></select></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:20px;padding:15px" onclick="goApply()">See My Offers — Free</button>
+          <p style="font-size:11px;color:rgba(255,255,255,.3);text-align:center;margin-top:10px">No hard CIBIL pull · 100% secure</p>
+          <div class="rate-strip">
+            <div style="text-align:center"><div class="rate-item-val">7%</div><div class="rate-item-label">Gold Loan</div></div>
+            <div style="text-align:center"><div class="rate-item-val">8.35%</div><div class="rate-item-label">Home Loan</div></div>
+            <div style="text-align:center"><div class="rate-item-val">10.5%</div><div class="rate-item-label">Personal</div></div>
+            <div style="text-align:center"><div class="rate-item-val">11%</div><div class="rate-item-label">Business</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <span class="t-micro">Our lending partners</span>
+      <span class="trust-sep"></span>
+      <span class="trust-logo">HDFC Bank</span><span class="trust-sep"></span>
+      <span class="trust-logo">SBI</span><span class="trust-sep"></span>
+      <span class="trust-logo">ICICI Bank</span><span class="trust-sep"></span>
+      <span class="trust-logo">Axis Bank</span><span class="trust-sep"></span>
+      <span class="trust-logo">Bajaj Finserv</span><span class="trust-sep"></span>
+      <span class="trust-logo">Kotak</span><span class="trust-sep"></span>
+      <div class="cert-badge"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>RBI Regulated</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOAN PRODUCTS -->
+<section id="products" class="section--lg">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <p class="t-micro reveal" style="margin-bottom:10px">Our loan products</p>
+      <h2 class="t-h1 reveal stagger-1">Every loan India needs</h2>
+      <p class="t-lead reveal stagger-2" style="margin:14px auto 0;text-align:center">Compare rates across 7 loan categories. One application, 200+ lender offers.</p>
+    </div>
+    <div class="grid-auto">
+      <article class="card product-card reveal stagger-1">
+        <div class="product-icon" style="background:#EFF6FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <p class="product-type">Personal Loan</p><h3 class="product-name">₹50K – ₹40 Lakh</h3>
+        <p class="t-small">Debt consolidation · Medical · Travel · Wedding</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">10.5%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">12–60 mo</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+      <article class="card product-card card--featured reveal stagger-2">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div class="product-icon" style="background:#FFFBEB;margin-bottom:0"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <span class="badge badge-gold">Most Popular</span>
+        </div>
+        <div style="margin-top:20px"><p class="product-type" style="color:var(--gold-dk)">Home Loan</p><h3 class="product-name">₹10L – ₹5 Crore</h3>
+        <p class="t-small">Purchase · Refinance · Construction · LAP</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">8.35%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">Up to 30 yr</p></div></div>
+        <div class="product-cta" onclick="goApply()" style="color:var(--gold-dk)">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div></div>
+      </article>
+      <article class="card product-card reveal stagger-3">
+        <div class="product-icon" style="background:#F0FDF4"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div>
+        <p class="product-type">Business Loan</p><h3 class="product-name">₹5L – ₹2 Crore</h3>
+        <p class="t-small">Working capital · Equipment · MSME</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">11%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">12–48 mo</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+      <article class="card product-card reveal stagger-4">
+        <div class="product-icon" style="background:#FFFBEB"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8M12 8v8"/></svg></div>
+        <p class="product-type">Gold Loan</p><h3 class="product-name">₹10K – ₹1 Crore</h3>
+        <p class="t-small">Instant approval · No income proof · 75% LTV</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">7%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">3–24 mo</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+      <article class="card product-card reveal stagger-5">
+        <div class="product-icon" style="background:#FAF5FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2" stroke-linecap="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <p class="product-type">Education Loan</p><h3 class="product-name">₹50K – ₹1.5 Crore</h3>
+        <p class="t-small">India · Abroad · IIT/IIM · Professional courses</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">8.5%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">Up to 15 yr</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+      <article class="card product-card reveal stagger-6">
+        <div class="product-icon" style="background:#FFF7ED"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#EA580C" stroke-width="2.2" stroke-linecap="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+        <p class="product-type">Vehicle Loan</p><h3 class="product-name">₹1L – ₹50 Lakh</h3>
+        <p class="t-small">New · Used · Two-wheeler · Commercial</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">7.25%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">12–84 mo</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+      <article class="card product-card reveal stagger-7">
+        <div class="product-icon" style="background:#F0F9FF"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2.2" stroke-linecap="round"><path d="M3 22V8l9-6 9 6v14"/><path d="M9 22V12h6v10"/></svg></div>
+        <p class="product-type">Loan Against Property</p><h3 class="product-name">₹10L – ₹5 Crore</h3>
+        <p class="t-small">Residential · Commercial · Up to 75% LTV</p>
+        <div class="product-divider"></div>
+        <div class="product-meta"><div><p class="product-meta-label">Interest from</p><p class="product-meta-val">9.5%</p></div><div style="text-align:right"><p class="product-meta-label">Tenure</p><p style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;color:var(--text)">Up to 20 yr</p></div></div>
+        <div class="product-cta" onclick="goApply()">Apply Now <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="section" style="background:var(--surface-alt)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <p class="t-micro reveal" style="margin-bottom:10px">Simple 3-step process</p>
+      <h2 class="t-h1 reveal stagger-1">Funded in under 24 hours</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card step-card reveal stagger-1"><div class="step-num">1</div><h3 class="t-h3" style="margin-bottom:10px">Apply Online</h3><p class="t-small">Fill our 3-minute form. A soft CIBIL check only — zero impact on your score.</p><div style="margin-top:20px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:13px;font-weight:600;color:var(--green)">Takes 3 minutes</span></div></div>
+      <div class="card step-card reveal stagger-2"><div class="step-num">2</div><h3 class="t-h3" style="margin-bottom:10px">Compare Offers</h3><p class="t-small">Get personalised offers from 200+ lenders instantly. Sort by rate, EMI, or lender.</p><div style="margin-top:20px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:13px;font-weight:600;color:var(--green)">Results in seconds</span></div></div>
+      <div class="card step-card reveal stagger-3"><div class="step-num">3</div><h3 class="t-h3" style="margin-bottom:10px">Get Funded</h3><p class="t-small">e-Sign with Aadhaar OTP and the money hits your bank account. Same-day disbursals available.</p><div style="margin-top:20px;display:flex;align-items:center;gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span style="font-size:13px;font-weight:600;color:var(--green)">Funds in 24 hours</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats" class="section">
+  <div class="container">
+    <div class="grid-4">
+      <div class="stat-card reveal stagger-1"><div class="stat-num"><span class="count-up" data-target="8500" data-prefix="₹" data-suffix=" Cr+">₹0 Cr+</span></div><p class="stat-label">Loans Disbursed</p></div>
+      <div class="stat-card reveal stagger-2"><div class="stat-num"><span class="count-up" data-target="12" data-suffix=" Lakh+">0 Lakh+</span></div><p class="stat-label">Happy Borrowers</p></div>
+      <div class="stat-card reveal stagger-3"><div class="stat-num"><span class="count-up" data-target="200" data-suffix="+">0+</span></div><p class="stat-label">Lending Partners</p></div>
+      <div class="stat-card reveal stagger-4"><div class="stat-num"><span class="count-up" data-target="93" data-suffix="%">0%</span></div><p class="stat-label">Approval Rate</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- EMI CALCULATOR -->
+<section id="calculator" class="section--lg" style="background:linear-gradient(180deg,var(--surface) 0%,var(--surface-alt) 100%)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px">
+      <p class="t-micro reveal" style="margin-bottom:10px">EMI estimator</p>
+      <h2 class="t-h1 reveal stagger-1">Plan your repayment</h2>
+      <p class="t-lead reveal stagger-2" style="margin:14px auto 0;text-align:center">Move the sliders to see your exact monthly EMI.</p>
+    </div>
+    <div class="grid-2" style="gap:40px;align-items:start">
+      <div class="calc-card reveal-left">
+        <div style="margin-bottom:24px"><div class="range-label-row"><label class="range-label">Loan Amount</label><span class="range-val" id="c-amt-val">₹5,00,000</span></div><input type="range" id="c-amt" min="50000" max="5000000" step="25000" value="500000" oninput="calcEMI()"><div style="display:flex;justify-content:space-between;margin-top:-18px"><span class="t-micro">₹50K</span><span class="t-micro">₹50L</span></div></div>
+        <div style="margin-bottom:24px"><div class="range-label-row"><label class="range-label">Interest Rate (p.a.)</label><span class="range-val" id="c-rate-val">10.5%</span></div><input type="range" id="c-rate" min="7" max="24" step="0.25" value="10.5" oninput="calcEMI()"><div style="display:flex;justify-content:space-between;margin-top:-18px"><span class="t-micro">7%</span><span class="t-micro">24%</span></div></div>
+        <div><div class="range-label-row"><label class="range-label">Loan Tenure</label><span class="range-val" id="c-term-val">36 months</span></div><input type="range" id="c-term" min="6" max="84" step="6" value="36" oninput="calcEMI()"><div style="display:flex;justify-content:space-between;margin-top:-18px"><span class="t-micro">6 mo</span><span class="t-micro">84 mo</span></div></div>
+        <div style="margin-top:32px;padding:20px;background:var(--gold-pale);border-radius:var(--r-md);border:1.5px solid rgba(240,165,0,.25)">
+          <p class="t-micro" style="color:var(--gold-dk);margin-bottom:10px">You save vs. bank direct</p>
+          <p style="font-size:13px;color:var(--gold-dk);font-weight:700" id="saving-label">You could save ₹43,200/year</p>
+        </div>
+      </div>
+      <div class="result-panel reveal-right">
+        <p class="result-label">Monthly EMI</p>
+        <div class="result-emi" id="c-emi">₹16,213</div>
+        <p style="font-size:13px;color:rgba(255,255,255,.4);margin-bottom:32px">/month — principal + interest</p>
+        <div class="result-row"><span class="result-row-label">Principal Amount</span><span class="result-row-val" id="c-principal" style="color:var(--gold)">₹5,00,000</span></div>
+        <div class="result-bar" style="margin-top:-14px;margin-bottom:20px"><div id="c-bar-p" class="result-fill" style="background:linear-gradient(90deg,var(--gold-dk),var(--gold));width:72%"></div></div>
+        <div class="result-row"><span class="result-row-label">Total Interest</span><span class="result-row-val" id="c-interest" style="color:rgba(255,255,255,.6)">₹83,668</span></div>
+        <div class="result-bar" style="margin-top:-14px"><div id="c-bar-i" class="result-fill" style="background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.35));width:22%"></div></div>
+        <div style="padding-top:20px;border-top:1px solid rgba(255,255,255,.08);display:flex;justify-content:space-between;align-items:center;margin-top:20px">
+          <span style="font-size:13px;font-weight:600;color:rgba(255,255,255,.6)">Total Repayment</span>
+          <span id="c-total" style="font-family:'Bricolage Grotesque',sans-serif;font-size:26px;font-weight:800;color:#fff">₹5,83,668</span>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:28px" onclick="goApply()">Get This Rate →</button>
+        <p style="font-size:11px;color:rgba(255,255,255,.28);text-align:center;margin-top:10px">*Indicative only. Actual rates vary by lender.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<div class="partners-strip">
+  <div class="partners-track">
+    <span class="partner-item">HDFC Bank</span><span class="partner-item">State Bank of India</span><span class="partner-item">ICICI Bank</span><span class="partner-item">Axis Bank</span><span class="partner-item">Bajaj Finserv</span><span class="partner-item">Kotak Mahindra</span><span class="partner-item">IndusInd Bank</span><span class="partner-item">Yes Bank</span><span class="partner-item">IDFC First Bank</span><span class="partner-item">Tata Capital</span><span class="partner-item">HDB Financial</span><span class="partner-item">Muthoot Finance</span><span class="partner-item">L&amp;T Finance</span><span class="partner-item">Aditya Birla Finance</span>
+    <span class="partner-item">HDFC Bank</span><span class="partner-item">State Bank of India</span><span class="partner-item">ICICI Bank</span><span class="partner-item">Axis Bank</span><span class="partner-item">Bajaj Finserv</span><span class="partner-item">Kotak Mahindra</span><span class="partner-item">IndusInd Bank</span><span class="partner-item">Yes Bank</span><span class="partner-item">IDFC First Bank</span><span class="partner-item">Tata Capital</span><span class="partner-item">HDB Financial</span><span class="partner-item">Muthoot Finance</span><span class="partner-item">L&amp;T Finance</span><span class="partner-item">Aditya Birla Finance</span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px"><p class="t-micro reveal" style="margin-bottom:10px">Customer stories</p><h2 class="t-h1 reveal stagger-1">12 lakh Indians trust Loanify</h2></div>
+    <div class="grid-3">
+      <article class="card testi-card reveal stagger-1"><p class="testi-stars">★★★★★</p><p class="testi-quote">"Needed ₹8 lakh urgently for my father's surgery. Loanify matched me with HDFC at 11.2% in 10 minutes. The loan was in my account by next morning. Incredible service."</p><div style="display:flex;align-items:center;gap:12px"><div class="testi-avatar" style="background:#EFF6FF;color:#2563EB">A</div><div><p style="font-weight:700;font-size:14px">Arjun Sharma</p><p style="font-size:12px;color:var(--text-muted)">Personal Loan · Mumbai</p></div></div></article>
+      <article class="card testi-card card--featured reveal stagger-2"><p class="testi-stars">★★★★★</p><p class="testi-quote">"We bought our first home in Bangalore. Loanify found us SBI at 8.45% when our own bank offered 9.2%. That difference saves us ₹6,800 every month."</p><div style="display:flex;align-items:center;gap:12px"><div class="testi-avatar" style="background:#FFFBEB;color:#D97706">P</div><div><p style="font-weight:700;font-size:14px">Priya &amp; Rahul Nair</p><p style="font-size:12px;color:var(--text-muted)">Home Loan · Bangalore</p></div></div></article>
+      <article class="card testi-card reveal stagger-3"><p class="testi-stars">★★★★★</p><p class="testi-quote">"Banks kept rejecting me. Loanify found me an NBFC business loan in 48 hours. My Hyderabad outlet opens next month!"</p><div style="display:flex;align-items:center;gap:12px"><div class="testi-avatar" style="background:#F0FDF4;color:#059669">S</div><div><p style="font-weight:700;font-size:14px">Sunita Agarwal</p><p style="font-size:12px;color:var(--text-muted)">Business Loan · Hyderabad</p></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-section">
+  <div class="container reveal">
+    <span class="badge badge-dark" style="margin-bottom:24px;display:inline-flex"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Apply in 3 minutes</span>
+    <h2 class="t-h1" style="color:#fff;margin-bottom:16px">Ready to get your loan<br>at India's lowest rate?</h2>
+    <p style="font-size:17px;color:rgba(255,255,255,.55);line-height:1.78;margin-bottom:40px;max-width:520px;margin-left:auto;margin-right:auto">Join 12 lakh+ Indians who found smarter loans through Loanify.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary btn-lg" onclick="goApply()">Get My Free Loan Offers →</button>
+      <button class="btn btn-ghost btn-lg">Speak with Advisor</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section" style="background:var(--surface)">
+  <div class="container">
+    <div style="text-align:center;margin-bottom:56px"><p class="t-micro reveal" style="margin-bottom:10px">Common questions</p><h2 class="t-h1 reveal stagger-1">Everything you need to know</h2></div>
+    <div class="faq-wrap reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Does checking my rate affect my CIBIL score?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>No. Loanify performs a soft credit enquiry — zero impact on your CIBIL score. Only when you formally apply with a specific lender will a hard enquiry occur.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">How fast will I receive my loan amount?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Personal and gold loans typically disburse within 24–48 hours after approval. Home loans close in 7–15 working days. Business loans vary from 48 hours to 2 weeks.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">What is the minimum CIBIL score required?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Best rates require 750+, but our network includes lenders for scores from 580 onwards. Gold loans require no credit score at all.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">Is Loanify free to use?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>100% free for borrowers. We are compensated by the lender when a loan is successfully matched.</p></div></div>
+      <div class="faq-item" style="border-bottom:none"><button class="faq-q" onclick="toggleFAQ(this)" aria-expanded="false">What documents are required to apply?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a"><p>Aadhaar, PAN, last 3 months' bank statements, and salary slips (salaried) or ITR for 2 years (self-employed). Gold loans need only ID proof.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><svg width="30" height="30" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="9" fill="url(#fg)"/><defs><linearGradient id="fg" x1="0" y1="0" x2="34" y2="34"><stop offset="0%" stop-color="#F0A500"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient></defs><path d="M9 7L9 25L25 25" stroke="#0C1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 19L23 12" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round"/><path d="M19 12L23 12L23 16" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;font-weight:800;color:#fff">Loanify</span></div>
+        <p style="font-size:13px;color:rgba(255,255,255,.35);line-height:1.7;margin-bottom:20px">India's most trusted loan marketplace. Connecting borrowers with 200+ RBI-regulated lenders since 2019.</p>
+        <div style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:12px;color:rgba(255,255,255,.45);font-weight:600"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>RBI Regulated Partners</div>
+      </div>
+      <div><p class="footer-col-title">Loans</p><ul class="footer-links"><li><a href="#">Personal Loan</a></li><li><a href="#">Home Loan</a></li><li><a href="#">Business Loan</a></li><li><a href="#">Gold Loan</a></li><li><a href="#">Education Loan</a></li><li><a href="#">Vehicle Loan</a></li></ul></div>
+      <div><p class="footer-col-title">Tools</p><ul class="footer-links"><li><span onclick="scrollTo2('calculator')" style="cursor:pointer">EMI Calculator</span></li><li><a href="#">CIBIL Score Guide</a></li><li><a href="#">Rate Comparison</a></li><li><a href="#">Loan Eligibility</a></li></ul></div>
+      <div><p class="footer-col-title">Company</p><ul class="footer-links"><li><a href="#">About Loanify</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+      <div><p class="footer-col-title">Contact</p><ul class="footer-links"><li><a href="tel:18001234567">1800-123-4567 (Toll Free)</a></li><li><a href="mailto:hello@loanify.in">hello@loanify.in</a></li><li><a href="#">Mumbai · Delhi · Bangalore</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div>© 2026 Loanify Financial Services Pvt. Ltd. All rights reserved.</div><div style="display:flex;gap:20px"><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Sitemap</a></div></div>
+  </div>
+</footer>
+
+</div><!-- /page-home -->
+
+
+<!-- ══════════════════════════════════
+     APPLY PAGE
+══════════════════════════════════ -->
+<div id="page-apply">
+  <nav class="apply-nav">
+    <div class="apply-nav-brand">
+      <svg width="28" height="28" viewBox="0 0 34 34" fill="none"><rect width="34" height="34" rx="9" fill="url(#ng2)"/><defs><linearGradient id="ng2" x1="0" y1="0" x2="34" y2="34"><stop offset="0%" stop-color="#F0A500"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient></defs><path d="M9 7L9 25L25 25" stroke="#0C1220" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 19L23 12" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round"/><path d="M19 12L23 12L23 16" stroke="#0C1220" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Loanify</span>
+    </div>
+    <button class="apply-back" onclick="goHome()"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</button>
+  </nav>
+
+  <div class="apply-page">
+
+    <!-- FORM SCREEN -->
+    <div id="form-screen">
+      <div class="form-header">
+        <span class="form-eyebrow">Free · No CIBIL impact · 3 minutes</span>
+        <h1 class="form-title">Apply for your loan</h1>
+        <p class="form-sub">Fill in your details below. We'll match you with the best offers from 200+ lenders.</p>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-steps">
+        <div class="ps active" id="ps-1"><div class="ps-dot">1</div><p class="ps-label">Your Details</p></div>
+        <div class="ps" id="ps-2"><div class="ps-dot">2</div><p class="ps-label">Loan Info</p></div>
+        <div class="ps" id="ps-3"><div class="ps-dot">3</div><p class="ps-label">Documents</p></div>
+        <div class="ps" id="ps-4"><div class="ps-dot">4</div><p class="ps-label">Submit</p></div>
+      </div>
+
+      <p class="form-error" id="form-err"></p>
+
+      <!-- Section 1: Personal -->
+      <div class="a-card" id="sec-personal">
+        <p class="a-card-title"><span class="a-card-icon" style="background:#EFF6FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Personal Information</p>
+        <div class="form-grid">
+          <div class="field span-2"><label>Full Name <span class="req">*</span></label><input type="text" id="f-name" placeholder="e.g. Rahul Sharma" autocomplete="name"></div>
+          <div class="field"><label>Email Address <span class="req">*</span></label><input type="email" id="f-email" placeholder="you@example.com"></div>
+          <div class="field"><label>Mobile Number <span class="req">*</span></label><div class="phone-wrap"><span class="phone-prefix">🇮🇳 +91</span><input type="tel" id="f-phone" placeholder="98765 43210" maxlength="10"></div></div>
+          <div class="field"><label>Date of Birth <span class="req">*</span></label><input type="date" id="f-dob"></div>
+          <div class="field"><label>PAN Number <span class="req">*</span></label><input type="text" id="f-pan" placeholder="ABCDE1234F" maxlength="10" style="text-transform:uppercase"></div>
+          <div class="field"><label>City <span class="req">*</span></label><select id="f-city"><option value="">Select your city</option><option>Mumbai</option><option>Delhi NCR</option><option>Bangalore</option><option>Hyderabad</option><option>Chennai</option><option>Pune</option><option>Kolkata</option><option>Ahmedabad</option><option>Jaipur</option><option>Other</option></select></div>
+          <div class="field"><label>Employment Type <span class="req">*</span></label><select id="f-emp"><option value="">Select type</option><option>Salaried</option><option>Self-Employed / Business</option><option>Freelancer / Consultant</option><option>Government Employee</option><option>Retired</option></select></div>
+          <div class="field"><label>Monthly Income (₹) <span class="req">*</span></label><input type="number" id="f-income" placeholder="e.g. 75000" min="0"></div>
+        </div>
+      </div>
+
+      <!-- Section 2: Loan -->
+      <div class="a-card" id="sec-loan">
+        <p class="a-card-title"><span class="a-card-icon" style="background:#FEF3C7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>Loan Requirements</p>
+        <div class="form-grid">
+          <div class="field"><label>Loan Type <span class="req">*</span></label><select id="f-ltype"><option value="">Select loan type</option><option>Personal Loan</option><option>Home Loan</option><option>Business Loan</option><option>Gold Loan</option><option>Education Loan</option><option>Vehicle Loan</option><option>Loan Against Property</option></select></div>
+          <div class="field"><label>Loan Amount (₹) <span class="req">*</span></label><input type="number" id="f-amount" placeholder="e.g. 500000" min="10000"></div>
+          <div class="field"><label>Preferred Tenure <span class="req">*</span></label><select id="f-tenure"><option value="">Select tenure</option><option>6 months</option><option>12 months</option><option>24 months</option><option>36 months</option><option>48 months</option><option>60 months</option><option>84 months</option><option>10 years</option><option>15 years</option><option>20 years</option><option>30 years</option></select></div>
+          <div class="field"><label>CIBIL Score Range</label><select id="f-cibil"><option value="">Don't know</option><option>Excellent — 750+</option><option>Good — 700 to 749</option><option>Fair — 650 to 699</option><option>Poor — below 650</option></select></div>
+          <div class="field span-2"><label>Purpose / Notes</label><textarea id="f-notes" placeholder="e.g. Medical emergency, home renovation…"></textarea></div>
+        </div>
+      </div>
+
+      <!-- Section 3: Documents -->
+      <div class="a-card" id="sec-docs">
+        <p class="a-card-title"><span class="a-card-icon" style="background:#D1FAE5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Upload Documents <span style="font-size:12px;font-weight:500;color:#6B7494;margin-left:6px">PDF, JPG or PNG · Max 5 MB each</span></p>
+        <div class="file-row"><div class="file-info"><div class="file-icon" style="background:#EFF6FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div><div><p class="file-label-text">Aadhaar Card <span style="color:#DC2626">*</span></p><p class="file-hint" id="hint-aadhaar">Front &amp; back · PDF or Image</p></div></div><label class="file-pick-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Choose File<input type="file" id="doc-aadhaar" accept=".pdf,.jpg,.jpeg,.png" onchange="filePicked(this,'hint-aadhaar')"></label></div>
+        <div class="file-row"><div class="file-info"><div class="file-icon" style="background:#FEF3C7"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div><p class="file-label-text">PAN Card <span style="color:#DC2626">*</span></p><p class="file-hint" id="hint-pan">PDF or Image</p></div></div><label class="file-pick-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Choose File<input type="file" id="doc-pan" accept=".pdf,.jpg,.jpeg,.png" onchange="filePicked(this,'hint-pan')"></label></div>
+        <div class="file-row"><div class="file-info"><div class="file-icon" style="background:#D1FAE5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div><div><p class="file-label-text">Income Proof <span style="color:#DC2626">*</span></p><p class="file-hint" id="hint-income">Salary slips or ITR · PDF</p></div></div><label class="file-pick-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Choose File<input type="file" id="doc-income" accept=".pdf,.jpg,.jpeg,.png" onchange="filePicked(this,'hint-income')"></label></div>
+        <div class="file-row"><div class="file-info"><div class="file-icon" style="background:#F5F3FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg></div><div><p class="file-label-text">Bank Statement <span style="font-size:11px;color:#9BA3BC;font-weight:500">(optional)</span></p><p class="file-hint" id="hint-bank">Last 6 months · PDF</p></div></div><label class="file-pick-label"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Choose File<input type="file" id="doc-bank" accept=".pdf,.jpg,.jpeg,.png" onchange="filePicked(this,'hint-bank')"></label></div>
+        <p style="font-size:12px;color:#9BA3BC;margin-top:14px;display:flex;align-items:center;gap:6px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>All documents are encrypted with 256-bit SSL.</p>
+      </div>
+
+      <!-- Consent -->
+      <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;padding:16px;background:#fff;border:1.5px solid #EEF1F8;border-radius:12px">
+        <input type="checkbox" id="f-consent" style="width:18px;height:18px;margin-top:2px;accent-color:#F0A500;flex-shrink:0;cursor:pointer">
+        <label for="f-consent" style="font-size:13px;color:#6B7494;line-height:1.6;cursor:pointer">I agree to Loanify's <a href="#" style="color:#D97706;font-weight:700">Terms of Service</a> and <a href="#" style="color:#D97706;font-weight:700">Privacy Policy</a>. I authorise Loanify to share my application with relevant lenders.</label>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="submitApp()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Submit My Application
+      </button>
+      <p style="text-align:center;font-size:12px;color:#9BA3BC;margin-top:12px">No hard CIBIL enquiry · RBI regulated partners · Results in minutes</p>
+    </div><!-- /form-screen -->
+
+    <!-- SUCCESS SCREEN -->
+    <div id="success-screen">
+      <div class="a-card" style="text-align:center;padding:52px 32px">
+        <div class="success-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-size:28px;font-weight:800;margin-bottom:10px;letter-spacing:-.02em">Application Submitted!</h2>
+        <p style="font-size:15px;color:#6B7494;line-height:1.7;max-width:440px;margin:0 auto 20px">Your application has been received. Our team will review it and get back to you within 24 hours.</p>
+        <div style="display:inline-block;background:#F0F2F8;border:1.5px solid #E2E6F0;border-radius:10px;padding:12px 20px;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:800;color:#0C1220;margin-bottom:20px;letter-spacing:.02em" id="ref-id">REF: LNF-2026-00000</div>
+        <div style="margin-bottom:24px"><span class="cert-badge" style="font-size:13px"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Application saved successfully</span></div>
+        <p style="font-size:13px;color:#6B7494;margin-bottom:24px">Our advisor will call you within 2 hours on the number you provided.</p>
+        <button onclick="goHome()" style="display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:#0C1220;color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Home</button>
+      </div>
+    </div>
+
+  </div><!-- /apply-page -->
+</div><!-- /page-apply -->
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+'use strict';
+
+/* ── PAGE ROUTING ── */
+function goApply() {
+  document.getElementById('page-home').style.display = 'none';
+  document.getElementById('page-apply').style.display = 'block';
+  document.getElementById('form-screen').style.display = 'block';
+  document.getElementById('success-screen').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+function goHome() {
+  document.getElementById('page-home').style.display = 'block';
+  document.getElementById('page-apply').style.display = 'none';
+  window.scrollTo(0, 0);
+}
+function scrollTo2(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ── NAV SCROLL ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
+nav.classList.add('scrolled');
+
+/* ── HERO CANVAS ── */
+(function() {
+  const canvas = document.getElementById('hero-canvas');
+  const ctx = canvas.getContext('2d');
+  const section = document.getElementById('hero');
+  function resize() { canvas.width = section.offsetWidth; canvas.height = section.offsetHeight; }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+  const orbs = [
+    { rx:.80, ry:.12, r:320, c:'240,165,0',  a:.18, vx:.22,  vy:.12  },
+    { rx:.05, ry:.80, r:260, c:'37,99,235',  a:.14, vx:-.14, vy:-.09 },
+    { rx:.50, ry:.50, r:200, c:'240,165,0',  a:.12, vx:.10,  vy:-.14 },
+    { rx:.92, ry:.65, r:180, c:'5,150,105',  a:.14, vx:-.16, vy:.12  },
+    { rx:.18, ry:.20, r:150, c:'124,58,237', a:.10, vx:.12,  vy:.10  },
+  ];
+  function initOrbs() { orbs.forEach(o => { o.px = o.rx * canvas.width; o.py = o.ry * canvas.height; }); }
+  initOrbs();
+  window.addEventListener('resize', initOrbs, { passive: true });
+  const PCOLS = ['240,165,0','251,191,36','255,255,255'];
+  const parts = Array.from({ length: 55 }, () => ({
+    x: Math.random(), y: Math.random(),
+    r: 1.0 + Math.random() * 1.8,
+    a: 0.25 + Math.random() * 0.45,
+    vx: (Math.random() - 0.5) * 0.18,
+    vy: -0.06 - Math.random() * 0.14,
+    ci: Math.floor(Math.random() * 3),
+    p: Math.random() * Math.PI * 2,
+  }));
+  function draw() {
+    const W = canvas.width, H = canvas.height;
+    ctx.clearRect(0, 0, W, H);
+    orbs.forEach(o => {
+      o.px += o.vx; o.py += o.vy;
+      if (o.px < -o.r) o.px = W + o.r; if (o.px > W + o.r) o.px = -o.r;
+      if (o.py < -o.r) o.py = H + o.r; if (o.py > H + o.r) o.py = -o.r;
+      const g = ctx.createRadialGradient(o.px, o.py, 0, o.px, o.py, o.r);
+      g.addColorStop(0, `rgba(${o.c},${o.a})`);
+      g.addColorStop(0.5, `rgba(${o.c},${o.a * 0.3})`);
+      g.addColorStop(1, `rgba(${o.c},0)`);
+      ctx.beginPath(); ctx.arc(o.px, o.py, o.r, 0, Math.PI * 2);
+      ctx.fillStyle = g; ctx.fill();
+    });
+    const ax = parts.map(p => p.x * W), ay = parts.map(p => p.y * H);
+    for (let i = 0; i < parts.length; i++) {
+      for (let j = i + 1; j < parts.length; j++) {
+        const dx = ax[i]-ax[j], dy = ay[i]-ay[j], d = Math.sqrt(dx*dx+dy*dy);
+        if (d < 110) {
+          ctx.beginPath(); ctx.moveTo(ax[i],ay[i]); ctx.lineTo(ax[j],ay[j]);
+          ctx.strokeStyle = `rgba(${PCOLS[parts[i].ci]},${(1-d/110)*0.20})`; ctx.lineWidth = 0.6; ctx.stroke();
+        }
+      }
+    }
+    parts.forEach((p, i) => {
+      p.x += p.vx/W; p.y += p.vy/H; p.p += 0.025;
+      if (p.y < -0.02) { p.y = 1.02; p.x = Math.random(); }
+      if (p.x < 0) p.x = 1; if (p.x > 1) p.x = 0;
+      const alpha = p.a * (0.5 + 0.5 * Math.sin(p.p));
+      ctx.beginPath(); ctx.arc(ax[i], ay[i], p.r, 0, Math.PI*2);
+      ctx.fillStyle = `rgba(${PCOLS[p.ci]},${alpha})`; ctx.fill();
+    });
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ── WORD CYCLING ── */
+(function() {
+  const words = ['approved fast.','at lowest rate.','without paperwork.','the smart way.','with Loanify.'];
+  const track = document.getElementById('hero-word-track');
+  const spans = words.map(w => {
+    const el = document.createElement('span');
+    el.textContent = w;
+    el.style.cssText = 'position:absolute;left:0;top:0;font-family:"Bricolage Grotesque",sans-serif;font-size:inherit;font-weight:800;color:#F0A500;white-space:nowrap;will-change:transform,opacity;';
+    track.appendChild(el); return el;
+  });
+  function show(i) {
+    spans.forEach((el,j) => {
+      el.style.transform = j===i ? 'translateY(0)' : j<i ? 'translateY(-100%)' : 'translateY(100%)';
+      el.style.opacity = j===i ? '1' : '0';
+    });
+  }
+  spans.forEach(el => { el.style.transition = 'none'; });
+  show(0);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    spans.forEach(el => { el.style.transition = 'transform .55s cubic-bezier(.175,.885,.32,1.275), opacity .45s ease-out'; });
+  }));
+  let cur = 0;
+  setInterval(() => { cur = (cur+1) % words.length; show(cur); }, 2200);
+})();
+
+/* ── SCROLL REVEAL ── */
+(function() {
+  const els = document.querySelectorAll('.reveal,.reveal-left,.reveal-right');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ── COUNT-UP ── */
+(function() {
+  const els = document.querySelectorAll('.count-up');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const el = e.target, target = +el.dataset.target, suffix = el.dataset.suffix||'', prefix = el.dataset.prefix||'';
+      const start = performance.now();
+      (function step(now) {
+        const t = Math.min((now-start)/1800, 1), ease = 1-Math.pow(1-t,3);
+        const val = Math.round(ease*target);
+        el.textContent = prefix + (val>=1000?val.toLocaleString('en-IN'):val) + suffix;
+        if (t<1) requestAnimationFrame(step);
+      })(performance.now());
+    });
+  }, { threshold: 0.5 });
+  els.forEach(el => io.observe(el));
+})();
+
+/* ── EMI CALCULATOR ── */
+function fmtINR(n) {
+  if (n>=10000000) return '₹'+(n/10000000).toFixed(2)+' Cr';
+  if (n>=100000) return '₹'+(n/100000).toFixed(2)+' L';
+  return '₹'+n.toLocaleString('en-IN');
+}
+function fmtFull(n) { return '₹'+Math.round(n).toLocaleString('en-IN'); }
+function calcEMI() {
+  const P = +document.getElementById('c-amt').value;
+  const rY = +document.getElementById('c-rate').value;
+  const N = +document.getElementById('c-term').value;
+  const r = rY/100/12;
+  document.getElementById('c-amt-val').textContent = fmtINR(P);
+  document.getElementById('c-rate-val').textContent = rY.toFixed(2)+'%';
+  document.getElementById('c-term-val').textContent = N+' months';
+  const emi = P*r*Math.pow(1+r,N)/(Math.pow(1+r,N)-1);
+  const totalPay = emi*N, interest = totalPay-P;
+  document.getElementById('c-emi').textContent = fmtFull(emi);
+  document.getElementById('c-principal').textContent = fmtFull(P);
+  document.getElementById('c-interest').textContent = fmtFull(interest);
+  document.getElementById('c-total').textContent = fmtFull(totalPay);
+  const maxT = P+P*0.25*N/12;
+  document.getElementById('c-bar-p').style.width = Math.min(95,P/maxT*100)+'%';
+  document.getElementById('c-bar-i').style.width = Math.min(80,interest/maxT*100)+'%';
+  const bankR = 15.5/100/12;
+  const bankEMI = P*bankR*Math.pow(1+bankR,N)/(Math.pow(1+bankR,N)-1);
+  const saving = Math.round((bankEMI-emi)*12);
+  document.getElementById('saving-label').textContent = saving>0 ? 'You could save '+fmtFull(saving)+'/year' : 'Your rate beats the average bank!';
+}
+calcEMI();
+
+/* ── FAQ ── */
+function toggleFAQ(btn) {
+  const body = btn.nextElementSibling, isOpen = body.classList.contains('open');
+  document.querySelectorAll('.faq-a.open').forEach(el => el.classList.remove('open'));
+  document.querySelectorAll('.faq-q.open').forEach(el => { el.classList.remove('open'); el.setAttribute('aria-expanded','false'); });
+  if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); btn.setAttribute('aria-expanded','true'); }
+}
+
+/* ── APPLY: FILE PICKED ── */
+function filePicked(input, hintId) {
+  const hint = document.getElementById(hintId);
+  if (input.files && input.files[0]) {
+    const f = input.files[0];
+    hint.textContent = '✓ '+f.name+' ('+(f.size/1024).toFixed(0)+' KB)';
+    hint.style.color = '#059669'; hint.style.fontWeight = '700';
+  }
+}
+
+/* ── APPLY: VALIDATION ── */
+function val(id) { return (document.getElementById(id)?.value||'').trim(); }
+function markErr(id) { document.getElementById(id)?.classList.add('err'); }
+function clearErrs() { document.querySelectorAll('.err').forEach(el=>el.classList.remove('err')); }
+function showErr(msg) {
+  const el = document.getElementById('form-err');
+  el.textContent = msg; el.style.display = 'block';
+  el.scrollIntoView({ behavior:'smooth', block:'center' });
+}
+function hideErr() { document.getElementById('form-err').style.display='none'; }
+
+/* ── APPLY: SUBMIT (saves to localStorage) ── */
+async function submitApp() {
+  clearErrs(); hideErr();
+  const name=val('f-name'), email=val('f-email'), phone=val('f-phone'), dob=val('f-dob');
+  const pan=val('f-pan').toUpperCase(), city=val('f-city'), emp=val('f-emp'), income=val('f-income');
+  const ltype=val('f-ltype'), amount=val('f-amount'), tenure=val('f-tenure');
+
+  let errMsg='';
+  if (!name)                        { markErr('f-name');   errMsg='Please enter your full name.'; }
+  else if (!email||!email.includes('@')) { markErr('f-email'); errMsg='Please enter a valid email address.'; }
+  else if (!phone||phone.length<10) { markErr('f-phone');  errMsg='Please enter a valid 10-digit mobile number.'; }
+  else if (!dob)                    { markErr('f-dob');    errMsg='Please enter your date of birth.'; }
+  else if (!pan||pan.length!==10)   { markErr('f-pan');    errMsg='Please enter a valid 10-character PAN number.'; }
+  else if (!city)                   { markErr('f-city');   errMsg='Please select your city.'; }
+  else if (!emp)                    { markErr('f-emp');    errMsg='Please select your employment type.'; }
+  else if (!income)                 { markErr('f-income'); errMsg='Please enter your monthly income.'; }
+  else if (!ltype)                  { markErr('f-ltype');  errMsg='Please select a loan type.'; }
+  else if (!amount)                 { markErr('f-amount'); errMsg='Please enter the loan amount.'; }
+  else if (!tenure)                 { markErr('f-tenure'); errMsg='Please select a preferred tenure.'; }
+  if (errMsg) { showErr(errMsg); return; }
+
+  const aadhaarFile = document.getElementById('doc-aadhaar').files[0];
+  const panFile     = document.getElementById('doc-pan').files[0];
+  const incomeFile  = document.getElementById('doc-income').files[0];
+  if (!aadhaarFile) { showErr('Please upload your Aadhaar Card.'); return; }
+  if (!panFile)     { showErr('Please upload your PAN Card.'); return; }
+  if (!incomeFile)  { showErr('Please upload your Income Proof.'); return; }
+  if (!document.getElementById('f-consent').checked) { showErr('Please accept the Terms of Service to proceed.'); return; }
+
+  for (const f of [aadhaarFile, panFile, incomeFile, document.getElementById('doc-bank').files[0]].filter(Boolean)) {
+    if (f.size > 5*1024*1024) { showErr(f.name+' exceeds 5 MB. Please use a smaller file.'); return; }
+  }
+
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Saving…'; btn.disabled = true;
+
+  try {
+    // Save to localStorage (works on Vercel — no server needed)
+    const id = Date.now().toString();
+    const submission = {
+      id, submittedAt: new Date().toISOString(), status: 'pending',
+      customer: { name, email, phone:'+91 '+phone, dob, pan, city, employment:emp, income:Number(income),
+        loanType:ltype, loanAmount:Number(amount), tenure, cibil:val('f-cibil'), notes:val('f-notes') },
+      files: [
+        { name: aadhaarFile.name, docType:'Aadhaar Card', sizeKB:Math.round(aadhaarFile.size/1024) },
+        { name: panFile.name,     docType:'PAN Card',     sizeKB:Math.round(panFile.size/1024) },
+        { name: incomeFile.name,  docType:'Income Proof', sizeKB:Math.round(incomeFile.size/1024) },
+      ].concat(document.getElementById('doc-bank').files[0] ? [{ name:document.getElementById('doc-bank').files[0].name, docType:'Bank Statement', sizeKB:Math.round(document.getElementById('doc-bank').files[0].size/1024) }] : []),
+    };
+    const existing = JSON.parse(localStorage.getItem('ln_submissions')||'[]');
+    existing.push(submission);
+    localStorage.setItem('ln_submissions', JSON.stringify(existing));
+
+    // Show success
+    document.getElementById('ref-id').textContent = 'REF: LNF-2026-'+id.slice(-5);
+    document.getElementById('form-screen').style.display = 'none';
+    document.getElementById('success-screen').style.display = 'block';
+    window.scrollTo({ top:0, behavior:'smooth' });
+  } catch(e) {
+    showErr('Could not save application. Please try again.');
+    btn.innerHTML = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg> Submit My Application';
+    btn.disabled = false;
+  }
+}
+
+/* ── APPLY: PROGRESS TRACKER ── */
+window.addEventListener('scroll', () => {
+  const s1=document.getElementById('sec-personal'), s2=document.getElementById('sec-loan'), s3=document.getElementById('sec-docs');
+  if (!s1) return;
+  const scroll=window.scrollY+window.innerHeight*0.4;
+  const p1=document.getElementById('ps-1'),p2=document.getElementById('ps-2'),p3=document.getElementById('ps-3'),p4=document.getElementById('ps-4');
+  if (scroll>s3.offsetTop+s3.offsetHeight) {
+    [p1,p2,p3].forEach(p=>{p.classList.add('done');p.classList.remove('active')});p4.classList.add('active');
+  } else if (scroll>s2.offsetTop+s2.offsetHeight) {
+    [p1,p2].forEach(p=>{p.classList.add('done');p.classList.remove('active')});p3.classList.add('active');p4.classList.remove('active','done');
+  } else if (scroll>s1.offsetTop+s1.offsetHeight) {
+    p1.classList.add('done');p1.classList.remove('active');p2.classList.add('active');[p3,p4].forEach(p=>p.classList.remove('active','done'));
+  }
+}, { passive:true });
+</script>
+</body>
+</html>
